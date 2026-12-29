@@ -55,3 +55,47 @@ async function renderConversations(){if(!currentUser)return;try{const q=query(co
 $("conversation-search").addEventListener("input",e=>{const term=e.target.value.toLowerCase();document.querySelectorAll(".conversation-item").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(term)?"flex":"none")});
 onAuthStateChanged(auth,async user=>{currentUser=user;if(!user){$("auth-screen").classList.remove("hidden");$("chat-screen").classList.add("hidden");if(stopConversations)stopConversations();if(stopMessages)stopMessages();return}
  try{const profile=await ensureProfile(user,pendingProfileInput?.name,pendingProfileInput?.username);$("auth-screen").classList.add("hidden");$("chat-screen").classList.remove("hidden");$("profile-name").textContent=profile.displayName;$("profile-handle").textContent="@"+profile.username;$("profile-avatar").src=profile.photoURL||defaultAvatar;$("rail-avatar").src=profile.photoURL||defaultAvatar;renderConversations()}catch(err){toast("Không tải được hồ sơ: "+friendlyError(err))}});
+import {
+  collection,
+  query,
+  where,
+  orderBy,
+  limit,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+import { db } from "./firebase-config.js";
+import { auth } from "./firebase-config.js";
+// Tìm kiếm người dùng KYZEN CHAT
+export async function searchUsers(keyword) {
+    const currentUser = auth.currentUser;
+
+    if (!currentUser) {
+        throw new Error("Bạn cần đăng nhập trước.");
+    }
+
+    const term = keyword.trim().toLowerCase();
+
+    if (term.length < 2) {
+        return [];
+    }
+
+    const usersRef = collection(db, "users");
+
+    const usersQuery = query(
+        usersRef,
+        orderBy("usernameLower"),
+        where("usernameLower", ">=", term),
+        where("usernameLower", "<=", term + "\uf8ff"),
+        limit(20)
+    );
+
+    const snapshot = await getDocs(usersQuery);
+
+    return snapshot.docs
+        .filter(doc => doc.id !== currentUser.uid)
+        .map(doc => ({
+            uid: doc.id,
+            ...doc.data()
+        }));
+}
