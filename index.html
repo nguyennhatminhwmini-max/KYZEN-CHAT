@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827"><title>KYZEN CHAT</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">K</div><p class="eyebrow">KYZEN ECOSYSTEM</p>
+      <h1>KYZEN <span>CHAT</span></h1><p class="muted">Kết nối nhanh. Trò chuyện an toàn.</p>
+      <div class="tabs"><button class="tab active" data-auth-tab="login">Đăng nhập</button><button class="tab" data-auth-tab="register">Tạo tài khoản</button></div>
+      <form id="auth-form">
+        <label id="name-wrap" class="hidden">Tên hiển thị<input id="display-name" autocomplete="name" maxlength="40" placeholder="Tên của bạn"></label>
+        <label id="username-wrap" class="hidden">Username<input id="username" autocomplete="username" minlength="3" maxlength="20" placeholder="vd: kyzenminh"></label>
+        <label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Mật khẩu<input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="Ít nhất 6 ký tự"></label>
+        <button class="primary full" type="submit" id="auth-submit">Đăng nhập</button>
+      </form>
+      <div class="or"><span>hoặc</span></div>
+      <button class="google full" id="google-btn"><span class="google-g">G</span> Tiếp tục với Google</button>
+      <p id="auth-error" class="error" role="alert"></p>
+      <p class="tiny">Bằng việc sử dụng, bạn đồng ý tuân thủ quy tắc cộng đồng KYZEN CHAT.</p>
+    </div>
+  </section>
+
+  <main id="chat-screen" class="chat-layout hidden">
+    <aside class="rail">
+      <div class="rail-logo">K</div><button class="rail-btn selected" title="Tin nhắn">✉</button>
+      <button class="rail-btn" id="new-chat-rail" title="Cuộc trò chuyện mới">＋</button>
+      <div class="rail-spacer"></div><button class="rail-btn" id="settings-btn" title="Cài đặt">⚙</button>
+      <img id="rail-avatar" class="avatar small" alt="Ảnh đại diện">
+    </aside>
+    <aside class="sidebar">
+      <header class="side-head"><div><p class="eyebrow">KYZEN NETWORK</p><h2>Tin nhắn</h2></div><button id="new-chat-btn" class="icon-btn" title="Tìm người dùng">＋</button></header>
+      <div class="search-box"><span>⌕</span><input id="conversation-search" placeholder="Tìm cuộc trò chuyện"></div>
+      <div class="section-label">TRÒ CHUYỆN GẦN ĐÂY</div><div id="conversation-list" class="conversation-list"><div class="empty-hint">Chưa có cuộc trò chuyện.</div></div>
+      <div class="profile-bar"><img id="profile-avatar" class="avatar" alt=""><div class="profile-meta"><b id="profile-name">Tài khoản</b><small id="profile-handle">@username</small></div><button id="logout-btn" class="icon-btn" title="Đăng xuất">↪</button></div>
+    </aside>
+    <section class="conversation-panel">
+      <div id="welcome-panel" class="welcome-panel"><div class="welcome-icon">✦</div><h2>Chào mừng đến KYZEN CHAT</h2><p>Chọn một cuộc trò chuyện hoặc tìm username để bắt đầu.</p><button class="primary" id="welcome-new-chat">＋ Tin nhắn mới</button></div>
+      <div id="active-chat" class="active-chat hidden">
+        <header class="chat-head"><div class="chat-person"><img id="peer-avatar" class="avatar" alt=""><div><b id="peer-name">Người dùng</b><small id="peer-handle">@username</small></div></div><span class="secure-label">● Kết nối Firebase</span></header>
+        <div id="messages" class="messages"><div class="empty-hint">Bắt đầu cuộc trò chuyện.</div></div>
+        <form id="message-form" class="composer"><textarea id="message-input" rows="1" maxlength="4000" placeholder="Nhập tin nhắn... (Enter để gửi, Shift + Enter xuống dòng)" required></textarea><button class="send-btn" type="submit" title="Gửi">➤</button></form>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="modal-backdrop" class="modal-backdrop hidden"><section class="modal"><button id="modal-close" class="modal-close">×</button><p class="eyebrow">KYZEN DIRECTORY</p><h2>Tìm người dùng</h2><p class="muted">Nhập username chính xác, ví dụ <b>@minhkyzen</b>.</p><form id="user-search-form" class="search-user-form"><input id="user-search-input" placeholder="username" minlength="3" maxlength="20" required><button class="primary">Tìm</button></form><div id="user-search-result"></div></section></div>
+<div id="toast" class="toast" role="status"></div>
+<script type="module" src="./app.js"></script>
+</body></html>
